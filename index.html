@@ -1,0 +1,259 @@
+<!--
+  Project: Modern Responsive E-commerce Sample
+  Description: Single-file HTML/CSS/JS responsive demo (Home + Product modal + Contact). 
+  How to use: Save this file as `index.html` and open in browser. For live demo, upload to GitHub Pages.
+--><!doctype html>
+
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>فروشگاه مدرن — نمونه‌کار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f7fb; --card:#ffffff; --accent:#39b8a3; --muted:#7b8794; --dark:#0f1724; --glass: rgba(255,255,255,0.6);
+      --radius:14px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Vazirmatn',system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,var(--bg) 0%, #eef3f8 100%); color:var(--dark);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; padding-bottom:80px;
+    }
+    .container{max-width:var(--maxw);margin:28px auto;padding:0 20px}/* Header */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2bb89e);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.site-title{font-weight:700}
+.nav-right{display:flex;gap:12px;align-items:center}
+.btn{background:var(--accent);color:white;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(57,184,163,0.18)}
+.ghost{background:transparent;border:1px solid rgba(15,23,36,0.06);padding:8px 12px;border-radius:10px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:center;margin-top:24px}
+.hero-card{background:var(--card);padding:26px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(16,24,40,0.06)}
+.kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(57,184,163,0.12), rgba(43,184,190,0.08));color:var(--accent);font-weight:700;margin-bottom:12px}
+h1{margin:0 0 10px;font-size:24px}
+p.lead{color:var(--muted);margin:0 0 18px}
+.features{display:flex;gap:10px;flex-wrap:wrap}
+.fitem{background:linear-gradient(180deg, rgba(57,184,163,0.06), rgba(57,184,163,0.02));padding:10px 12px;border-radius:10px;font-weight:600;color:var(--dark)}
+
+/* Mockup */
+.mockup{background:linear-gradient(180deg,#fff,#f8fbfc);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+.device-top{width:100%;height:8px;background:linear-gradient(90deg,#eee,#ddd);border-radius:6px}
+.device-screen{width:100%;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fff,#fafcff);box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+.product-thumb{width:100%;height:320px;background-image:url('https://images.unsplash.com/photo-1520975919276-9c4d7b5bf5a9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f8b6c8d0b0f9b6c8a3ea1f6b1c6f8a2');background-size:cover;background-position:center}
+.price-badge{position:relative;margin-top:-36px;margin-left:auto;background:white;padding:10px 14px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px rgba(15,23,36,0.06)}
+
+/* Grid products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 8px 22px rgba(16,24,40,0.04);cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(16,24,40,0.08)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.card h3{margin:10px 0 6px;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+
+/* CTA strip */
+.cta{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(57,184,163,0.06),rgba(57,184,163,0.02));padding:18px;border-radius:12px;margin-top:22px}
+
+/* Footer */
+footer{margin-top:28px;padding:18px 0;color:var(--muted);text-align:center}
+
+/* Responsive */
+@media (max-width:1000px){.hero{grid-template-columns:1fr 320px}}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:0}.product-thumb{height:220px}.card img{height:160px}}
+
+/* Product modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,15,24,0.45);z-index:999}
+.modal.open{display:flex}
+.modal-card{width:min(920px,96%);background:linear-gradient(180deg,#fff,#fbfdff);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr 420px;gap:18px}
+.gallery{display:flex;flex-direction:column;gap:8px}
+.gallery .main{height:360px;border-radius:12px;background-size:cover;background-position:center}
+.thumbs{display:flex;gap:8px;margin-top:6px}
+.thumbs img{width:66px;height:66px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.thumbs img.active{border-color:var(--accent)}
+.prod-info h2{margin:0 0 8px}
+.price{font-size:22px;font-weight:800;color:var(--accent);margin:6px 0}
+.addtocart{display:flex;gap:8px;align-items:center}
+.qty{display:flex;align-items:center;background:rgba(15,23,36,0.04);padding:6px;border-radius:10px}
+.qty button{border:0;background:transparent;padding:6px;cursor:pointer}
+
+/* small screens */
+@media (max-width:900px){.modal-card{grid-template-columns:1fr}.modal-card .main{height:260px}.modal-card{padding:12px}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav" role="banner">
+      <div class="brand">
+        <div class="logo">ف</div>
+        <div>
+          <div class="site-title">فروشگاه لباس</div>
+          <div class="muted" style="font-size:12px">نمونه‌کاری حرفه‌ای — طراحی واکنش‌گرا</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="ghost">نمونه کارها</button>
+        <button class="ghost">خدمات</button>
+        <button class="btn" id="view-demo">مشاهده دمو</button>
+      </div>
+    </header><section class="hero">
+  <div class="hero-card">
+    <span class="kicker">پروژهٔ برجسته</span>
+    <h1>فروشگاه لباس  — نمونه کار</h1>
+    <p class="lead">یک قالب فروشگاهی مدرن، سریع و واکنش‌گرا که برای نمایش محصولات و تبدیل بازدیدکننده به مشتری بهینه شده است.    <div class="features">
+      <div class="fitem">واکنش‌گرا</div>
+      <div class="fitem">سرعت بهینه</div>
+      <div class="fitem">قابل سفارشی‌سازی</div>
+      <div class="fitem">طراحی مینیمال</div>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="card" onclick="openProduct(0)">
+        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d5e6f" alt="product">
+        <h3>هودی کژوال</h3>
+        <div class="muted">طراحی ساده — پارچه باکیفیت</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><div style="font-weight:700">۲۹۹,۰۰۰ تومان</div><button class="ghost">مشاهده</button></div>
+      </div>
+      <div class="card" onclick="openProduct(1)">
+        <img src="https://images.unsplash.com/photo-1520975919276-9c4d7b5bf5a9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f8b6c8d0b0f9b6c8a3ea1f6b1c6f8a2" alt="product">
+        <h3>پیراهن مینیمال</h3>
+        <div class="muted">مناسب روزمره</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><div style="font-weight:700">۱۹۹,۰۰۰ تومان</div><button class="ghost">مشاهده</button></div>
+      </div>
+      <div class="card" onclick="openProduct(2)">
+        <img src="https://images.unsplash.com/photo-1520975592269-1b2f0a8e4e5b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e" alt="product">
+        <h3>کاپشن بادگیر</h3>
+        <div class="muted">مقاوم و سبک</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><div style="font-weight:700">۴۵۰,۰۰۰ تومان</div><button class="ghost">مشاهده</button></div>
+      </div>
+    </div>
+
+    <div class="cta" style="margin-top:18px">
+      
+      <div>
+        <button class="btn" onclick="scrollToContact()">تماس و سفارش</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="device-top"></div>
+    <div class="device-screen" style="width:320px">
+      <div class="product-thumb"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px">
+        <div style="font-weight:700">هودی کژوال</div>
+        <div class="price-badge">۲۹۹,۰۰۰ تومان</div>
+      </div>
+    </div>
+    <div style="width:100%;display:flex;gap:8px;justify-content:center">
+      <button class="ghost">افزودن به سبد</button>
+      <button class="btn">خرید سریع</button>
+    </div>
+  </div>
+</section>
+
+<section style="margin-top:28px">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2 style="margin:0">ویژگی‌های برجسته</h2>
+    <div class="muted">کد تمیز — طراحی واکنش‌گرا — تجربه کاربری بهینه</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+    <div class="hero-card" style="padding:16px">
+      <strong>بهینه برای موبایل</strong>
+      <p class="muted" style="margin-top:6px">فرم، ناوبری و تصاویر برای دستگاه‌های کوچک بهینه شده‌اند.</p>
+    </div>
+    <div class="hero-card" style="padding:16px">
+      <strong>سرعت بارگذاری</strong>
+      <p class="muted" style="margin-top:6px">ساختار ساده CSS و استفاده بهینه از تصاویر برای بارگذاری سریع.</p>
+    </div>
+    <div class="hero-card" style="padding:16px">
+      <strong>سفارشی‌سازی آسان</strong>
+      <p class="muted" style="margin-top:6px">کد مرتب و قابل فهم برای توسعه و شخصی‌سازی سریع.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="margin-top:22px">
+  <div class="hero-card">
+    <h3 style="margin-top:0">تماس برای سفارش</h3>
+        <form onsubmit="event.preventDefault();alert('پیام ارسال شد — این یک دمو است.');" style="display:flex;gap:10px;flex-wrap:wrap">
+      <input placeholder="نام" required style="flex:1;min-width:160px;padding:10px;border-radius:10px;border:1px solid rgba(15,23,36,0.06)">
+      <input placeholder="ایمیل" required style="flex:1;min-width:160px;padding:10px;border-radius:10px;border:1px solid rgba(15,23,36,0.06)">
+      <textarea placeholder="پیام شما" rows="2" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(15,23,36,0.06)"></textarea>
+      <button class="btn" type="submit">ارسال پیام</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © ۲۰۲۵ — طراحی شده توسط علی — نمونه‌کار </footer>
+
+  </div>  <!-- Modal product -->  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div>
+        <div id="gallery-main" class="gallery">
+          <div id="main-img" class="main" style="background-image:url('https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d5e6f')"></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </div>
+      <div class="prod-info">
+        <h2 id="p-title">هودی کژوال</h2>
+        <div class="muted">کد محصول: #F102</div>
+        <div class="price" id="p-price">۲۹۹,۰۰۰ تومان</div>
+        <p class="muted" id="p-desc">توضیحات کوتاه: پارچه با کیفیت، دوخت دقیق و طراحی مینیمال — مناسب استفاده روزمره.</p>
+        <div style="margin-top:12px" class="addtocart">
+          <div class="qty"><button onclick="decrement()">-</button><div id="qnum" style="padding:0 8px">1</div><button onclick="increment()">+</button></div>
+          <button class="btn" onclick="addToCart()">افزودن به سبد</button>
+        </div>
+        <div style="margin-top:18px" class="muted">تحویل: ۳-۷ روز کاری | ضمانت بازگشت</div>
+        <div style="margin-top:12px"><button class="ghost" onclick="closeModal()">بستن</button></div>
+      </div>
+    </div>
+  </div>  <script>
+    const products = [
+      {
+        title:'هودی کژوال', price:'۲۹۹,۰۰۰ تومان', code:'#F102', imgs:[
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d5e6f',
+          'https://images.unsplash.com/photo-1520975919276-9c4d7b5bf5a9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f8b6c8d0b0f9b6c8a3ea1f6b1c6f8a2'
+        ],
+        desc:'پارچه باکیفیت، طراحی مینیمال و دوخت دقیق. مناسب استفاده روزمره.'
+      },
+      {title:'پیراهن مینیمال', price:'۱۹۹,۰۰۰ تومان', code:'#F103', imgs:[
+        'https://images.unsplash.com/photo-1520975919276-9c4d7b5bf5a9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5f8b6c8d0b0f9b6c8a3ea1f6b1c6f8a2',
+        'https://images.unsplash.com/photo-1520975592269-1b2f0a8e4e5b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e'
+      ], desc:'پیراهن سبک، مناسب فصل تابستان و استفاده روزمره.'},
+      {title:'کاپشن بادگیر', price:'۴۵۰,۰۰۰ تومان', code:'#F104', imgs:[
+        'https://images.unsplash.com/photo-1520975592269-1b2f0a8e4e5b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e',
+        'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d'
+      ], desc:'بادگیر سبک و مقاوم، مناسب کوهنوردی و طبیعت‌گردی.'}
+    ];
+
+    function openProduct(i){
+      const p = products[i];
+      document.getElementById('p-title').textContent = p.title;
+      document.getElementById('p-price').textContent = p.price;
+      document.getElementById('p-desc').textContent = p.desc;
+      const main = document.getElementById('main-img');
+      main.style.backgroundImage = `url('${p.imgs[0]}')`;
+      const thumbs = document.getElementById('thumbs'); thumbs.innerHTML='';
+      p.imgs.forEach((u,idx)=>{const img=document.createElement('img');img.src=u; if(idx===0) img.classList.add('active'); img.onclick=()=>{document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('active')); img.classList.add('active'); main.style.backgroundImage=`url('${u}')`}; thumbs.appendChild(img)});
+      document.getElementById('qnum').textContent = '1';
+      document.getElementById('modal').classList.add('open');
+      document.getElementById('modal').setAttribute('aria-hidden', 'false');
+    }
+    function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('modal').setAttribute('aria-hidden','true')}
+    function increment(){const n=document.getElementById('qnum');n.textContent = String(Number(n.textContent)+1)}
+    function decrement(){const n=document.getElementById('qnum'); if(Number(n.textContent)>1) n.textContent = String(Number(n.textContent)-1)}
+    function addToCart(){alert('محصول به سبد اضافه شد ')}
+    document.getElementById('view-demo').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});document.getElementById('view-demo').textContent='در حال نمایش...'; setTimeout(()=>{document.getElementById('view-demo').textContent='مشاهده دمو'},900)})
+    function scrollToContact(){document.getElementById('contact').scrollIntoView({behavior:'smooth'})}
+    // close modal on backdrop click
+    document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id==='modal') closeModal(); })
+  </script></body>
+</html>
